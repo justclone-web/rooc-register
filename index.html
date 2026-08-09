@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOC - Register</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Kanit', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1a2238;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #232d4b;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            border: 1px solid #3b4d7a;
+        }
+
+        h1 {
+            text-align: center;
+            color: #f4c430;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        label {
+            font-size: 0.95rem;
+            color: #d1d5db;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input, select {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #3b4d7a;
+            background: #151c2e;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            border-color: #f4c430;
+        }
+
+        button {
+            padding: 14px;
+            background: #f4c430;
+            color: #1a2238;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-msg {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.95rem;
+            min-height: 24px;
+        }
+
+        .success { color: #4edf72; }
+        .error { color: #ff4d4d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚔️ ROOC Register</h1>
+    
+    <form id="registerForm" class="form-group" onsubmit="submitForm(event)">
+        <!-- ชื่อตัวละคร -->
+        <div>
+            <label for="charName">ชื่อตัวละคร (IGN):</label>
+            <input type="text" id="charName" placeholder="ระบุชื่อในเกม" required>
+        </div>
+
+        <!-- อาชีพที่ 1 -->
+        <div>
+            <label for="subClass1">🛡️ สายอาชีพที่ 1 (Main Job):</label>
+            <select id="subClass1" required>
+                <option value="">-- เลือกสายอาชีพที่ 1 --</option>
+                <optgroup label="Swordsman">
+                    <option value="Knight / Lord Knight">Knight / Lord Knight</option>
+                    <option value="Crusader / Paladin">Crusader / Paladin</option>
+                </optgroup>
+                <optgroup label="Mage">
+                    <option value="Wizard / High Wizard">Wizard / High Wizard</option>
+                    <option value="Sage / Professor">Sage / Professor</option>
+                </optgroup>
+                <optgroup label="Archer">
+                    <option value="Hunter / Sniper">Hunter / Sniper</option>
+                    <option value="Bard & Dancer / Clown & Gypsy">Bard & Dancer / Clown & Gypsy</option>
+                </optgroup>
+                <optgroup label="Acolyte">
+                    <option value="Priest / High Priest">Priest / High Priest</option>
+                    <option value="Monk / Champion">Monk / Champion</option>
+                </optgroup>
+                <optgroup label="Thief">
+                    <option value="Assassin / Assassin Cross">Assassin / Assassin Cross</option>
+                    <option value="Rogue / Stalker">Rogue / Stalker</option>
+                </optgroup>
+                <optgroup label="Merchant">
+                    <option value="Blacksmith / Mastersmith">Blacksmith / Mastersmith</option>
+                    <option value="Alchemist / Biochemist">Alchemist / Biochemist</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <!-- อาชีพที่ 2 -->
+        <div>
+            <label for="subClass2">⚔️ สายอาชีพที่ 2 (Dual / Sub Job):</label>
+            <select id="subClass2" required>
+                <option value="">-- เลือกสายอาชีพที่ 2 --</option>
+                <optgroup label="Swordsman">
+                    <option value="Knight / Lord Knight">Knight / Lord Knight</option>
+                    <option value="Crusader / Paladin">Crusader / Paladin</option>
+                </optgroup>
+                <optgroup label="Mage">
+                    <option value="Wizard / High Wizard">Wizard / High Wizard</option>
+                    <option value="Sage / Professor">Sage / Professor</option>
+                </optgroup>
+                <optgroup label="Archer">
+                    <option value="Hunter / Sniper">Hunter / Sniper</option>
+                    <option value="Bard & Dancer / Clown & Gypsy">Bard & Dancer / Clown & Gypsy</option>
+                </optgroup>
+                <optgroup label="Acolyte">
+                    <option value="Priest / High Priest">Priest / High Priest</option>
+                    <option value="Monk / Champion">Monk / Champion</option>
+                </optgroup>
+                <optgroup label="Thief">
+                    <option value="Assassin / Assassin Cross">Assassin / Assassin Cross</option>
+                    <option value="Rogue / Stalker">Rogue / Stalker</option>
+                </optgroup>
+                <optgroup label="Merchant">
+                    <option value="Blacksmith / Mastersmith">Blacksmith / Mastersmith</option>
+                    <option value="Alchemist / Biochemist">Alchemist / Biochemist</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <button type="submit" id="submitBtn">บันทึกข้อมูลเข้า Google Sheets</button>
+    </form>
+
+    <div id="statusMsg" class="status-msg"></div>
+</div>
+
+<script>
+    // URL ของ Google Apps Script Web App
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzRLPdzDg1jKHLodGProOntZsGnCGCMjJAhHGw-oFRi8gYXFmsURoUn_6-c8237JFl2/exec';
+
+    async function submitForm(event) {
+        event.preventDefault();
+
+        const btn = document.getElementById("submitBtn");
+        const statusMsg = document.getElementById("statusMsg");
+
+        const name = document.getElementById("charName").value.trim();
+        const subClass1 = document.getElementById("subClass1").value;
+        const subClass2 = document.getElementById("subClass2").value;
+
+        btn.disabled = true;
+        btn.textContent = "กำลังบันทึกข้อมูล...";
+        statusMsg.textContent = "";
+        statusMsg.className = "status-msg";
+
+        try {
+            // ส่งด้วย Content-Type text/plain เพื่อป้องกัน CORS Preflight
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify({ name, subClass1, subClass2 })
+            });
+
+            statusMsg.textContent = "✅ บันทึกข้อมูลเรียบร้อยแล้ว!";
+            statusMsg.classList.add("success");
+
+            // ล้างฟอร์มเมื่อส่งสำเร็จ
+            document.getElementById("registerForm").reset();
+
+        } catch (error) {
+            console.error("Error:", error);
+            statusMsg.textContent = "❌ เกิดข้อผิดพลาดในการบันทึกข้อมูล";
+            statusMsg.classList.add("error");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "บันทึกข้อมูลเข้า Google Sheets";
+        }
+    }
+</script>
+
+</body>
+</html>
